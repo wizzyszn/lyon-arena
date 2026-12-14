@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyon Arena | Menswear Boutique</title>
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Browse menswear at Lyon Arena Boutique, including varsity and track jackets, quarter-zips, overshirts, denim, tees and caps.">
+<meta property="og:image" content="/assets/hero.webp">
+<link rel="icon" href="assets/Lion-L-Blue.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/anton-latin-400-normal.woff2">
+<link rel="stylesheet" href="style.css">
+<script defer src="shop.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<nav><button data-go="shop">Shop all <i data-icon="down"></i></button><a href="#new">New arrivals</a><button data-go="about">Our store</button></nav>
+<div class="mobile"><button aria-label="Menu" data-go="menu"><i data-icon="menu"></i></button><button aria-label="Search" data-go="search"><i data-icon="search"></i></button></div>
+<a class="brand" href="./" aria-label="Lyon Arena home"><img src="assets/Wordmark-Blue.svg" width="1588" height="228" alt="Lyon Arena"></a>
+<div class="tools"><button aria-label="Search" data-go="search"><i data-icon="search"></i></button><button aria-label="Saved items" data-go="saved"><i data-icon="heart"></i></button><button aria-label="Shopping bag" data-go="bag"><i data-icon="bag"></i><span id="count">0</span></button></div>
+</div></header>
+<main>
+<section class="hero" aria-label="Shop Lyon Arena">
+<video id="campaign" width="1920" height="1080" muted autoplay loop playsinline poster="assets/hero.webp" src="assets/hero.mp4" aria-label="Lyon Arena Boutique footwear campaign"></video>
+<h1><button data-go="shop">Shop all <i data-icon="arrow"></i></button></h1>
+<button id="playback" aria-label="Play video">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3L17 10L5 17Z"/></svg>
+</button>
+</section>
+<section class="wrap arrivals" id="new"><div class="row"><h2>New arrivals</h2><button data-go="shop">View all <i data-icon="arrow"></i></button></div><div id="products" class="grid"></div></section>
+</main>
+<footer>
+ <div class="wrap contacts">
+ <div class="footer-intro"><h2>Find your next fit.</h2><button data-go="about">Explore our store <i data-icon="arrow"></i></button></div>
+ <div class="footer-group"><h3>Talk to the store</h3><a href="tel:+2349167634267">0916 763 4267</a><a href="https://wa.me/2349047685340">Message on WhatsApp</a></div>
+ <div class="footer-group"><h3>Follow Lyon Arena</h3><a href="https://www.instagram.com/lyonarenaboutique/">@lyonarenaboutique</a><a href="#new">Browse menswear</a></div>
+ </div>
+</footer>
+<dialog aria-labelledby="title"><div class="row"><h2 id="title"></h2><button aria-label="Close" data-go="close"><i data-icon="close"></i></button></div><div id="panel"></div></dialog>
+</body></html>
