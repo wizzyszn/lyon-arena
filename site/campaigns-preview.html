@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign preview | Lyon Arena</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Private preview of the Lyon Arena social campaigns.">
+<link rel="icon" href="assets/Lion-L-Blue.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/anton-latin-400-normal.woff2">
+<link rel="stylesheet" href="style.css">
+<style>
+body.preview{background:var(--paper)}
+[hidden]{display:none!important}
+.gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:var(--ink);color:var(--paper)}
+.gate form{width:min(420px,100%)}
+.gate img{width:min(220px,60vw);height:auto;margin-bottom:40px}
+.gate h1{margin:0 0 12px;font:400 clamp(2rem,6vw,3.25rem)/1.02 Anton,sans-serif;text-transform:uppercase;text-wrap:balance}
+.gate p{margin:0;color:#c9c9c9;max-width:42ch}
+.gate label{display:block;margin:28px 0 8px;font-size:.875rem;font-weight:bold}
+.gate input{width:100%;padding:14px;background:#111;color:var(--paper);border:1px solid #555}
+.gate input:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+.gate .action{width:100%;margin-top:16px}
+.gate .error{min-height:1.5em;margin:8px 0 0;color:#ff9b9b}
+.preview-bar{position:static;background:var(--ink);color:var(--paper);padding:16px 0}
+.preview-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.preview-bar img{width:min(190px,42vw);height:auto}
+.preview-bar a{color:var(--paper);font-size:.875rem}
+.preview-intro{padding:clamp(48px,8vw,96px) 0 clamp(32px,5vw,64px)}
+.preview-intro h1{max-width:13ch;margin:0 0 20px;font:400 clamp(2.4rem,6.5vw,5.25rem)/.98 Anton,sans-serif;text-transform:uppercase;text-wrap:balance}
+.preview-intro p{max-width:60ch;margin:0;font-size:clamp(1rem,1.4vw,1.25rem)}
+.campaign{padding:clamp(32px,5vw,64px) 0}
+.campaign-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.campaign-head h2{margin:0}
+.campaign-head p{max-width:52ch;margin:0;color:var(--muted)}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feed figure,.rail figure,.formats figure{margin:0;min-width:0}
+.feed img,.rail img,.formats img{display:block;width:100%;height:auto;background:var(--surface);pointer-events:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+figcaption{margin-top:8px;font-size:.875rem;color:var(--muted)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,27%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--ink) var(--surface)}
+.rail figure{scroll-snap-align:start}
+.formats{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;padding-bottom:12px;scrollbar-color:var(--ink) var(--surface)}
+.formats figure{flex:0 0 auto}
+.fmt-feed{width:min(42vw,320px)}
+.fmt-story{width:min(26vw,200px)}
+.fmt-profile{width:min(32vw,260px)}
+.handover{margin-top:clamp(32px,5vw,64px);padding:clamp(40px,7vw,88px) 0;background:var(--ink);color:var(--paper)}
+.handover h2{max-width:18ch;margin-bottom:16px}
+.handover p{max-width:58ch;margin:0;color:#c9c9c9}
+footer.preview-foot{aspect-ratio:auto;padding:0 0 48px;background:none;color:var(--ink);font-size:.875rem}
+.preview-foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.preview-foot a{justify-content:start}
+.preview-foot button{font-weight:400;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){
+ .feed{grid-template-columns:1fr}
+ .rail{grid-auto-columns:minmax(200px,62%)}
+ .campaign-head{display:block}
+ .campaign-head p{margin-top:8px}
+ .fmt-feed{width:64vw}.fmt-story{width:38vw}.fmt-profile{width:50vw}
+}
+</style>
+</head>
+<body class="preview">
+
+<div class="gate" id="gate">
+<form id="gate-form">
+<img src="assets/Wordmark-Blue.svg" width="1588" height="228" alt="Lyon Arena">
+<h1>Private campaign preview</h1>
+<p>Enter the passcode shared with you to see the launch, retail and varsity social work.</p>
+<label for="passcode">Passcode</label>
+<input id="passcode" name="passcode" type="password" autocomplete="current-password" autofocus required>
+<p class="error" id="error" role="alert"></p>
+<button class="action" type="submit">View preview</button>
+</form>
+</div>
+
+<main id="app" hidden>
+<header class="preview-bar"><div class="wrap">
+<a class="preview-brand" href="./" aria-label="Lyon Arena store"><img src="assets/Wordmark-Blue.svg" width="1588" height="228" alt="Lyon Arena"></a>
+<a href="./">Back to the store</a>
+</div></header>
+
+<section class="wrap preview-intro">
+<h1>Three campaigns, one wardrobe.</h1>
+<p>Launch, retail and varsity social work for Lyon Arena. Every post uses the same photography and type as the shop, so the feed and the site read as one brand. The set includes three launch posts, eleven retail posts and three varsity formats, with captions written for each.</p>
+</section>
+
+<section class="wrap campaign">
+<div class="campaign-head">
+<h2>Launch</h2>
+<p>A teaser, a reveal and an order prompt. The first three posts introduce the store, the fit and how to buy.</p>
+</div>
+<div class="feed">
+<figure><img data-file="launch-01" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="800" height="1000" alt="Blue Lyon Arena bag on a dark background" draggable="false"><figcaption>The blue bag</figcaption></figure>
+<figure><img data-file="launch-02" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="800" height="1000" alt="Flat lay of a white tee, washed black jeans and a blue cap" draggable="false"><figcaption>The full fit</figcaption></figure>
+<figure><img data-file="launch-03" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="800" height="1000" alt="Close-up of the Lyon Arena lion mark on blue fabric" draggable="false"><figcaption>How to order</figcaption></figure>
+</div>
+</section>
+
+<section class="wrap campaign">
+<div class="campaign-head">
+<h2>Menswear edits</h2>
+<p>Eleven posts that show the pieces in use: colour, contrast and the details worth a closer look. The run moves from the boutique to red, olive and denim.</p>
+</div>
+<div class="rail" tabindex="0" aria-label="Retail campaign. Scroll sideways to see all eleven posts.">
+<figure><img data-file="retail-01" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="800" height="1000" alt="Lyon Arena boutique interior" draggable="false"><figcaption>Boutique</figcaption></figure>
+<figure><img data-file="retail-02" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="800" height="1000" alt="Rail of menswear inside the Lyon Arena boutique" draggable="false"><figcaption>Boutique</figcaption></figure>
+<figure><img data-file="retail-03" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="800" height="1000" alt="Folded knitwear on a shelf in the boutique" draggable="false"><figcaption>Boutique</figcaption></figure>
+<figure><img data-file="retail-04" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="800" height="1000" alt="Cream long-sleeve polo with dark pleated trousers" draggable="false"><figcaption>Soft contrast</figcaption></figure>
+<figure><img data-file="retail-05" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="800" height="1000" alt="Black overshirt with washed grey denim" draggable="false"><figcaption>Black and grey</figcaption></figure>
+<figure><img data-file="retail-06" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="800" height="1000" alt="Red track jacket with white piping" draggable="false"><figcaption>Red in focus</figcaption></figure>
+<figure><img data-file="retail-07" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="800" height="1000" alt="Olive quarter-zip with charcoal trousers" draggable="false"><figcaption>Olive green</figcaption></figure>
+<figure><img data-file="retail-08" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="800" height="1000" alt="Red track jacket with black joggers" draggable="false"><figcaption>Off duty</figcaption></figure>
+<figure><img data-file="retail-09" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="800" height="1000" alt="Olive quarter-zip styled with dark trousers" draggable="false"><figcaption>Easy in olive</figcaption></figure>
+<figure><img data-file="retail-10" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="800" height="1000" alt="Navy zip jacket with lighter grey trousers" draggable="false"><figcaption>Navy and grey</figcaption></figure>
+<figure><img data-file="retail-11" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="800" height="1000" alt="Charcoal denim jacket and matching jeans" draggable="false"><figcaption>Double denim</figcaption></figure>
+</div>
+</section>
+
+<section class="wrap campaign">
+<div class="campaign-head">
+<h2>Varsity</h2>
+<p>The varsity drop in the three formats the feed needs: a post, a story and a profile tile.</p>
+</div>
+<div class="formats">
+<figure class="fmt-feed"><img data-file="varsity-feed" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="720" height="900" alt="Lyon Arena varsity jacket feed post" draggable="false"><figcaption>Feed, 4:5</figcaption></figure>
+<figure class="fmt-story"><img data-file="varsity-story" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="540" height="960" alt="Lyon Arena varsity jacket story" draggable="false"><figcaption>Story, 9:16</figcaption></figure>
+<figure class="fmt-profile"><img data-file="varsity-profile" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="720" height="720" alt="Lyon Arena profile tile" draggable="false"><figcaption>Profile, 1:1</figcaption></figure>
+</div>
+</section>
+
+<section class="handover"><div class="wrap">
+<h2>The site and the campaigns, ready to hand over.</h2>
+<p>The shop is built, the feed has a month of posts and every caption is written. What is left is approval, a launch date and the first drop.</p>
+</div></section>
+
+<footer class="preview-foot"><div class="wrap">
+<a href="./">Lyon Arena store</a>
+<p>Private preview. Please keep the passcode to yourself.</p>
+<button id="lock" type="button">Lock preview</button>
+</div></footer>
+</main>
+
+<script>
+const gate=document.getElementById('gate');
+const app=document.getElementById('app');
+const form=document.getElementById('gate-form');
+const input=document.getElementById('passcode');
+const error=document.getElementById('error');
+const submit=form.querySelector('button');
+const lock=document.getElementById('lock');
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const bytes=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0));
+async function deriveKey(pass,salt,iterations){
+ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+}
+async function fetchBytes(path){
+ const response=await fetch(path,{cache:'no-store'});
+ if(!response.ok)throw new Error('network');
+ return response.arrayBuffer();
+}
+async function openPreview(pass){
+ if(!crypto.subtle)throw new Error('secure');
+ const manifest=await (await fetch('assets/campaigns/manifest.json',{cache:'no-store'})).json();
+ const key=await deriveKey(pass,bytes(manifest.salt),manifest.iterations);
+ const check=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(manifest.check.iv)},key,bytes(manifest.check.data));
+ if(new TextDecoder().decode(check)!=='lyon-arena-preview')throw new Error('passcode');
+ const images=[...document.querySelectorAll('img[data-file]')];
+ await Promise.all(images.map(async image=>{
+  const name=image.dataset.file;
+  const encrypted=await fetchBytes(`assets/campaigns/${name}.enc`);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(manifest.files[name])},key,encrypted);
+  image.src=URL.createObjectURL(new Blob([plain],{type:'image/webp'}));
+ }));
+}
+const unlock=()=>{gate.hidden=true;app.hidden=false};
+async function submitPass(pass,remember=true){
+ error.textContent='';
+ submit.disabled=true;
+ submit.textContent='Opening…';
+ try{
+  await openPreview(pass);
+  if(remember)sessionStorage.setItem('lyon-preview-pass',pass);
+  unlock();
+ }catch(err){
+  await wait(600);
+  sessionStorage.removeItem('lyon-preview-pass');
+  error.textContent=err.message==='secure'
+   ?'This preview needs a secure connection. Open the live site over https and try again.'
+   :'That passcode does not match, or the preview could not load. Check your connection and try again.';
+  input.select();
+ }finally{
+  submit.disabled=false;
+  submit.textContent='View preview';
+ }
+}
+form.addEventListener('submit',event=>{event.preventDefault();submitPass(input.value)});
+lock.addEventListener('click',()=>{sessionStorage.removeItem('lyon-preview-pass');location.reload()});
+const saved=sessionStorage.getItem('lyon-preview-pass');
+if(saved)submitPass(saved,false);
+</script>
+</body>
+</html>
